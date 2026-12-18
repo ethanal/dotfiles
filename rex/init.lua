@@ -13,6 +13,7 @@ rex.bind("ctrl+a", "client.mode.enter", { name = "tmux" })
 rex.bind("tmux/ctrl+a", "then_normal", { action = "pane.send_key", args = { key = "ctrl+a" } })
 
 rex.bind("ctrl+f", "pane.zoom")
+rex.bind("ctrl+/", "client.sidebar.toggle")
 rex.bind("ctrl+v", "pane.paste")
 rex.bind("ctrl+backspace", "pane.send_key", { key = "ctrl+w" })
 
@@ -74,6 +75,10 @@ rex.bind("tmux/p", "then_normal", { action = "client.tab.previous" })
 rex.bind("tmux/n", "then_normal", { action = "client.tab.next" })
 rex.bind("tmux/shift+,", "then_normal", { action = "client.tab.move", args = { direction = "backward" } })
 rex.bind("tmux/shift+.", "then_normal", { action = "client.tab.move", args = { direction = "forward" } })
+
+for digit = 0, 9 do
+  rex.bind("tmux/" .. digit, "then_normal", { action = "client.tab.goto", args = { index = digit + 1 } })
+end
 
 rex.bind("tmux/left", "pane.resize", { direction = "left" })
 rex.bind("tmux/right", "pane.resize", { direction = "right" })
