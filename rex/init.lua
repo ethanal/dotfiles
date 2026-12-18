@@ -36,10 +36,15 @@ rex.action{
     local window = find_window(ctx.block_id)
     local layers = window.layers
     if #layers == 1 then
+      local process = rex.block.call("com.superlogical.terminal", "process") or {}
+      local cwd = (process.foreground and process.foreground.cwd) or (process.child and process.child.cwd)
       assert(rex.session.new_layer({
         window_id = window.window_id,
         bounds = { 0.1, 0.1, 0.8, 0.8 },
-        layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell" }),
+        layout = rex.layout.block({
+          flavor = "com.superlogical.terminal.shell",
+          options = cwd and { cwd = cwd },
+        }),
         focus = true,
       }))
       return
