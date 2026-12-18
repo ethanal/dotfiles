@@ -1,6 +1,7 @@
 brew "ack"
 brew "coreutils"
 brew "curl"
+brew "direnv"
 brew "findutils"
 brew "fish"
 brew "fzf"

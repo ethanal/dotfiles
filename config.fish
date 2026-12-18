@@ -15,8 +15,6 @@ set -gx PATH $HOME/.dotfiles/bin $PATH
 set -gx PATH /snap/bin $PATH
 set -gx PATH $HOME/.local/bin $PATH
 
-direnv hook fish | source
-
 # Homebrew setup (macOS)
 if test -f /opt/homebrew/bin/brew
     eval (/opt/homebrew/bin/brew shellenv fish)
@@ -41,6 +39,8 @@ if test -f /opt/homebrew/bin/brew
 
     set -gx PATH (brew --prefix libpq)/bin $PATH
 end
+
+direnv hook fish | source
 
 set -gx EDITOR (which nvim)
 
