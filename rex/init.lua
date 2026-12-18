@@ -77,7 +77,7 @@ rex.bind("tmux/shift+,", "then_normal", { action = "client.tab.move", args = { d
 rex.bind("tmux/shift+.", "then_normal", { action = "client.tab.move", args = { direction = "forward" } })
 
 for digit = 0, 9 do
-  rex.bind("tmux/" .. digit, "then_normal", { action = "client.tab.goto", args = { index = digit + 1 } })
+  rex.bind("tmux/" .. digit, "then_normal", { action = "client.tab.goto", args = { index = math.max(1, digit) } })
 end
 
 rex.bind("tmux/left", "pane.resize", { direction = "left" })
