@@ -7,7 +7,11 @@ Plug 'LunarWatcher/auto-pairs'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'vim-airline/vim-airline'
 Plug 'nvim-tree/nvim-tree.lua'
-Plug 'mrjones2014/smart-splits.nvim'
+
+Plug 'smart-splits-nvim/smart-splits.nvim', { 'tag': 'v3.*' }
+Plug 'smart-splits-nvim/backend-zellij-lua'
+Plug 'rawnly/smart-splits-backend-rex'
+
 Plug 'fatih/vim-go', {'for': 'go'}
 Plug 'mattn/emmet-vim', {'for': 'html'}
 Plug 'jremmen/vim-ripgrep'
@@ -33,5 +37,4 @@ Plug 'nvim-tree/nvim-web-devicons'
 call plug#end()
 
 set termguicolors
-set background=dark
 colorscheme base16-solarized-custom

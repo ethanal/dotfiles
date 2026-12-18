@@ -21,6 +21,7 @@ ln -sf $PWD/ripgreprc $HOME/.ripgreprc
 ln -sf $PWD/zprofile $HOME/.zprofile
 ln -sfn $PWD/nvim $HOME/.config/nvim
 ln -sfn $PWD/ghostty $HOME/.config/ghostty
+ln -sfn $PWD/rex $HOME/.config/rex
 ln -sfn $PWD/hunk $HOME/.config/hunk
 
 fetch_with_hash() {
