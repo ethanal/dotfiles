@@ -12,6 +12,9 @@ rex.mode("tmux", { exclusive = true })
 rex.bind("ctrl+a", "client.mode.enter", { name = "tmux" })
 rex.bind("tmux/ctrl+a", "then_normal", { action = "pane.send_key", args = { key = "ctrl+a" } })
 
+rex.bind("ctrl+v", "pane.paste")
+rex.bind("ctrl+backspace", "pane.send_key", { key = "ctrl+w" })
+
 rex.bind("alt+f", "pane.minimize_floating")
 rex.bind("tmux/alt+f", "pane.minimize_floating")
 
