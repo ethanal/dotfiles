@@ -12,11 +12,57 @@ rex.mode("tmux", { exclusive = true })
 rex.bind("ctrl+a", "client.mode.enter", { name = "tmux" })
 rex.bind("tmux/ctrl+a", "then_normal", { action = "pane.send_key", args = { key = "ctrl+a" } })
 
+rex.bind("ctrl+f", "pane.zoom")
 rex.bind("ctrl+v", "pane.paste")
 rex.bind("ctrl+backspace", "pane.send_key", { key = "ctrl+w" })
 
-rex.bind("alt+f", "pane.minimize_floating")
-rex.bind("tmux/alt+f", "pane.minimize_floating")
+local function find_window(block_id)
+  for _, window in ipairs(rex.session.view().windows) do
+    for _, layer in ipairs(window.layers) do
+      for _, block in ipairs(layer.blocks) do
+        if block.block_id == block_id then return window end
+      end
+    end
+  end
+end
+
+rex.action{
+  name  = "toggle_floating",
+  title = "Toggle all floating panes",
+  run   = function(ctx)
+    if not ctx.block_id then return end
+
+    local window = find_window(ctx.block_id)
+    local layers = window.layers
+    if #layers == 1 then
+      assert(rex.session.new_layer({
+        window_id = window.window_id,
+        bounds = { 0.1, 0.1, 0.8, 0.8 },
+        layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell" }),
+        focus = true,
+      }))
+      return
+    end
+
+    local state = "normal"
+    for i = 2, #layers do
+      if layers[i].state ~= "minimized" and #layers[1].blocks > 0 then
+        state = "minimized"
+        break
+      end
+    end
+
+    for i = 2, #layers do
+      assert(rex.session.set_layer_state({
+        layer_id = layers[i].layer_id,
+        state = state,
+        focus = state == "normal" and i == #layers,
+      }))
+    end
+  end,
+}
+
+rex.bind("alt+f", "toggle_floating")
 
 rex.bind("tmux/x", "then_normal", { action = "pane.close" })
 rex.bind("tmux/shift+5", "then_normal", { action = "pane.split", args = { direction = "right" } })
